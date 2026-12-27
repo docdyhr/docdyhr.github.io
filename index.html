@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thomas Juul Dyhr — Developer Portfolio</title>
-  <meta name="description" content="Thomas Juul Dyhr — macOS developer, DevOps and AI engineer in Copenhagen. Builder of MCP servers, CLI tools and automation.">
+  <meta name="description" content="Thomas Juul Dyhr — macOS developer, DevOps and AI engineer in Copenhagen. Builder of MCP servers, multi-agent AI systems, CLI tools and automation.">
   <meta name="author" content="Thomas Juul Dyhr">
   <link rel="canonical" href="https://docdyhr.github.io/">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Thomas Juul Dyhr — Developer Portfolio">
-  <meta property="og:description" content="macOS developer, DevOps and AI engineer in Copenhagen. Builder of MCP servers, CLI tools and automation.">
+  <meta property="og:description" content="macOS developer, DevOps and AI engineer in Copenhagen. Builder of MCP servers, multi-agent AI systems, CLI tools and automation.">
   <meta property="og:url" content="https://docdyhr.github.io/">
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/6048441?v=4">
   <meta name="twitter:card" content="summary">
@@ -23,22 +23,30 @@
     :root {
       --bg: #0d1117;
       --bg-alt: #161b22;
+      --bg-elev: #1c2128;
       --border: #30363d;
+      --border-soft: #21262d;
       --text: #e6edf3;
       --text-muted: #8b949e;
       --accent: #58a6ff;
       --accent-2: #3fb950;
-      --shadow: rgba(0, 0, 0, 0.4);
+      --accent-soft: rgba(88, 166, 255, 0.12);
+      --shadow: rgba(1, 4, 9, 0.6);
+      --radius: 10px;
+      --maxw: 1000px;
     }
 
     [data-theme="light"] {
       --bg: #ffffff;
       --bg-alt: #f6f8fa;
+      --bg-elev: #ffffff;
       --border: #d0d7de;
+      --border-soft: #e4e8ec;
       --text: #1f2328;
       --text-muted: #656d76;
       --accent: #0969da;
       --accent-2: #1a7f37;
+      --accent-soft: rgba(9, 105, 218, 0.08);
       --shadow: rgba(140, 149, 159, 0.2);
     }
 
@@ -52,7 +60,10 @@
       color: var(--text);
       line-height: 1.6;
       transition: background 0.3s, color 0.3s;
+      -webkit-font-smoothing: antialiased;
     }
+
+    a { color: var(--accent); }
 
     .skip-link {
       position: absolute;
@@ -70,14 +81,14 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .nav-inner {
-      max-width: 960px;
+      max-width: var(--maxw);
       margin: 0 auto;
       padding: 0.75rem 1.5rem;
       display: flex;
@@ -92,6 +103,7 @@
       text-decoration: none;
       font-size: 1rem;
       white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     .nav-brand span { color: var(--accent); }
 
@@ -124,13 +136,14 @@
     #theme-toggle:hover { border-color: var(--accent); }
 
     /* ---------- Layout ---------- */
-    main { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem; }
 
     section { padding: 4rem 0 1rem; }
 
+    .section-head { margin-bottom: 1.75rem; }
+
     .section-title {
       font-size: 1.6rem;
-      margin-bottom: 1.5rem;
       display: flex;
       align-items: center;
       gap: 0.6rem;
@@ -141,14 +154,31 @@
       height: 1px;
       background: var(--border);
     }
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+    }
 
     /* ---------- Hero ---------- */
     .hero {
+      position: relative;
       padding: 5rem 0 2rem;
       display: flex;
       align-items: center;
       gap: 2.5rem;
       flex-wrap: wrap;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 1rem;
+      left: -4rem;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
     }
 
     .hero img {
@@ -160,8 +190,9 @@
     }
 
     .hero-text h1 {
-      font-size: clamp(1.8rem, 5vw, 2.6rem);
-      line-height: 1.2;
+      font-size: clamp(1.9rem, 5vw, 2.7rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
     }
 
     .hero-text .tagline {
@@ -171,13 +202,37 @@
       margin: 0.4rem 0;
     }
 
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+    }
+    .status-chip .pulse {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 70%, transparent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 60%, transparent); }
+      70% { box-shadow: 0 0 0 7px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
     .hero-text .meta {
       color: var(--text-muted);
       font-size: 0.95rem;
       display: flex;
       gap: 1.25rem;
       flex-wrap: wrap;
-      margin-top: 0.5rem;
+      margin-top: 0.75rem;
     }
 
     .hero-cta {
@@ -207,15 +262,14 @@
     .btn-primary:hover { filter: brightness(1.1); }
 
     /* ---------- About ---------- */
-    .about p { color: var(--text-muted); max-width: 44rem; margin-bottom: 0.9rem; }
+    .about p { color: var(--text-muted); max-width: 46rem; margin-bottom: 0.9rem; }
     .about strong { color: var(--text); }
 
-    /* ---------- Skills ---------- */
     .skills {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-top: 0.5rem;
+      margin-top: 1rem;
     }
 
     .skill {
@@ -227,29 +281,31 @@
       color: var(--text-muted);
     }
 
-    /* ---------- Projects ---------- */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1rem;
-    }
-
+    /* ---------- Cards (shared) ---------- */
     .repo-card {
       background: var(--bg-alt);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.1rem 1.2rem;
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
       text-decoration: none;
       color: inherit;
       transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+      position: relative;
     }
     .repo-card:hover {
       transform: translateY(-3px);
       border-color: var(--accent);
-      box-shadow: 0 8px 24px var(--shadow);
+      box-shadow: 0 10px 28px var(--shadow);
+    }
+
+    .repo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
 
     .repo-name {
@@ -259,13 +315,41 @@
       display: flex;
       align-items: center;
       gap: 0.45rem;
+      min-width: 0;
     }
+    .repo-name span.txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .repo-name svg { flex-shrink: 0; fill: var(--text-muted); }
+
+    .badge-new {
+      flex-shrink: 0;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: color-mix(in srgb, var(--accent-2) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 35%, transparent);
+      border-radius: 999px;
+      padding: 0.1rem 0.5rem;
+    }
 
     .repo-desc {
       color: var(--text-muted);
       font-size: 0.88rem;
       flex: 1;
+    }
+
+    .repo-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .repo-topics .topic {
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 0.1rem 0.55rem;
     }
 
     .repo-meta {
@@ -274,24 +358,45 @@
       gap: 1rem;
       font-size: 0.8rem;
       color: var(--text-muted);
+      flex-wrap: wrap;
     }
-
     .repo-meta .dot {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       display: inline-block;
       margin-right: 0.35rem;
       vertical-align: -1px;
     }
-
     .repo-meta .stat { display: inline-flex; align-items: center; gap: 0.3rem; }
+    .repo-meta .updated { margin-left: auto; }
     .repo-meta svg { fill: var(--text-muted); }
 
-    .projects-footer { margin-top: 1.25rem; text-align: center; }
+    /* ---------- Featured ---------- */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.1rem;
+    }
+    .featured-grid .repo-card {
+      background: var(--bg-elev);
+      border-top: 2px solid var(--accent);
+      padding: 1.4rem 1.4rem;
+    }
+    .featured-grid .repo-name { font-size: 1.08rem; }
+    .featured-grid .repo-desc { font-size: 0.92rem; }
+
+    /* ---------- Projects grid ---------- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .projects-footer { margin-top: 1.5rem; text-align: center; }
 
     /* ---------- Contact / footer ---------- */
-    .contact p { color: var(--text-muted); max-width: 44rem; }
+    .contact p { color: var(--text-muted); max-width: 46rem; }
 
     .social-links {
       display: flex;
@@ -355,6 +460,7 @@
       <a class="nav-brand" href="#top">thomas<span>@</span>dyhr</a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
+        <li><a href="#featured">Featured</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
         <li>
@@ -371,25 +477,29 @@
       <div class="hero-text">
         <h1>Thomas Juul Dyhr</h1>
         <p class="tagline">macOS Developer · DevOps · AI Engineer</p>
+        <div class="status-chip">
+          <span class="pulse" aria-hidden="true"></span>
+          Currently building multi-agent AI systems &amp; MCP servers
+        </div>
         <div class="meta">
           <span>📍 Copenhagen, Denmark</span>
           <span>💬 "Know yourself."</span>
         </div>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://github.com/docdyhr">GitHub Profile</a>
-          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn" href="#featured">View Work</a>
         </div>
       </div>
     </header>
 
     <!-- About -->
     <section id="about" class="about reveal">
-      <h2 class="section-title">About</h2>
+      <div class="section-head"><h2 class="section-title">About</h2></div>
       <p>
         I build tools that make developers' lives easier — from
         <strong>Model Context Protocol (MCP) servers</strong> that connect AI assistants to real-world
-        services, to <strong>CLI utilities</strong> and <strong>macOS automation</strong> that remove
-        friction from daily workflows.
+        services, to <strong>multi-agent AI systems</strong>, <strong>CLI utilities</strong> and
+        <strong>macOS automation</strong> that remove friction from daily workflows.
       </p>
       <p>
         My work spans macOS development, DevOps pipelines, and AI engineering. I care about
@@ -401,27 +511,38 @@
         <span class="skill">JavaScript / TypeScript</span>
         <span class="skill">Shell / AppleScript</span>
         <span class="skill">MCP Servers</span>
-        <span class="skill">CI/CD & GitHub Actions</span>
+        <span class="skill">AI Agents / Claude</span>
+        <span class="skill">CI/CD &amp; GitHub Actions</span>
         <span class="skill">Docker</span>
         <span class="skill">Ansible</span>
         <span class="skill">macOS Automation</span>
       </div>
     </section>
 
-    <!-- Projects -->
-    <section id="projects" class="reveal">
-      <h2 class="section-title">Projects</h2>
-      <div class="projects-grid" id="projects-grid">
-        <!-- Populated by JS; static fallback below is replaced when the GitHub API responds -->
+    <!-- Featured (best work) -->
+    <section id="featured" class="reveal">
+      <div class="section-head">
+        <h2 class="section-title">Featured</h2>
+        <p class="section-sub">Hand-picked flagship projects — the work I'm proudest of.</p>
       </div>
+      <div class="featured-grid" id="featured-grid"><!-- populated by JS --></div>
+    </section>
+
+    <!-- Projects (newest work, live) -->
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <h2 class="section-title">Recent work</h2>
+        <p class="section-sub">Pulled live from GitHub, newest first. <span id="projects-note"></span></p>
+      </div>
+      <div class="projects-grid" id="projects-grid"><!-- populated by JS --></div>
       <div class="projects-footer">
-        <a class="btn" href="https://github.com/docdyhr?tab=repositories">See all repositories →</a>
+        <a class="btn" href="https://github.com/docdyhr?tab=repositories&sort=stargazers">See all repositories →</a>
       </div>
     </section>
 
     <!-- Contact -->
     <section id="contact" class="contact reveal">
-      <h2 class="section-title">Contact</h2>
+      <div class="section-head"><h2 class="section-title">Contact</h2></div>
       <p>
         Open to collaboration on open-source tooling, MCP integrations, and automation projects.
         The fastest way to reach me is on GitHub or X.
@@ -464,21 +585,43 @@
       });
     })();
 
-    // ---------- Projects: static fallback + live GitHub API refresh ----------
+    // ---------- Shared data + helpers ----------
     const LANG_COLORS = {
       JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5',
       Rust: '#dea584', Ruby: '#701516', AppleScript: '#101F1F',
-      Shell: '#89e051', HTML: '#e34c26', Swift: '#F05138'
+      Shell: '#89e051', HTML: '#e34c26', Swift: '#F05138',
+      'Jupyter Notebook': '#DA5B0B', Go: '#00ADD8', C: '#555555'
     };
 
-    // Fallback shown immediately (and kept if the API is unavailable/rate-limited)
-    const FALLBACK_REPOS = [
-      { name: 'mcp-wordpress', description: 'MCP server to manage a WordPress CMS system.', language: 'JavaScript', stargazers_count: 102, forks_count: 0, html_url: 'https://github.com/docdyhr/mcp-wordpress' },
-      { name: 'simplenote-mcp-server', description: 'MCP server for Simplenote integration with Claude Desktop.', language: 'Python', stargazers_count: 17, forks_count: 0, html_url: 'https://github.com/docdyhr/simplenote-mcp-server' },
-      { name: 'batless', description: 'Minimal, blazing-fast syntax viewer for the terminal — never blocks, never pages.', language: 'Rust', stargazers_count: 5, forks_count: 0, html_url: 'https://github.com/docdyhr/batless' },
-      { name: 'macwhisper-mcp-server', description: 'MCP server for MacWhisper transcription workflows.', language: 'Python', stargazers_count: 2, forks_count: 0, html_url: 'https://github.com/docdyhr/macwhisper-mcp-server' },
-      { name: 'httpcheck', description: 'Return HTTP status codes for one or more websites.', language: 'Python', stargazers_count: 2, forks_count: 0, html_url: 'https://github.com/docdyhr/httpcheck' },
-      { name: 'versiontracker', description: 'Track and update third-party software on macOS.', language: 'Python', stargazers_count: 1, forks_count: 0, html_url: 'https://github.com/docdyhr/versiontracker' }
+    // GitHub usernames/repos to always exclude from the live grid
+    const EXCLUDE = new Set(['docdyhr.github.io', '.github', 'docdyhr']);
+
+    // Featured = curated best work. Edit this list to re-curate the spotlight.
+    // (star/fork counts here are only a fallback; live GitHub data overrides them when available)
+    const FEATURED = [
+      { name: 'mcp-wordpress', html_url: 'https://github.com/docdyhr/mcp-wordpress',
+        description: 'Production MCP server to manage a WordPress CMS — 100+ tools for posts, media, users, comments and SEO, exposed to AI assistants.',
+        language: 'JavaScript', stargazers_count: 116, forks_count: 19,
+        topics: ['MCP', 'WordPress', 'AI'] },
+      { name: 'simplenote-mcp-server', html_url: 'https://github.com/docdyhr/simplenote-mcp-server',
+        description: 'MCP server bringing full Simplenote search, tagging and editing into Claude Desktop and other MCP clients.',
+        language: 'Python', stargazers_count: 21, forks_count: 4,
+        topics: ['MCP', 'Python', 'Claude'] },
+      { name: 'insider-routines', html_url: 'https://github.com/docdyhr/insider-routines',
+        description: 'Multi-agent financial-intelligence system — seven specialized Claude agents that research, debate and synthesize market signals end to end.',
+        language: 'Python', stargazers_count: 0, forks_count: 0,
+        topics: ['Multi-Agent', 'Claude', 'AI'] }
+    ];
+    const FEATURED_NAMES = new Set(FEATURED.map(r => r.name));
+
+    // Fallback for the live grid (newest-first) if the GitHub API is unavailable/rate-limited.
+    const FALLBACK_RECENT = [
+      { name: 'magic_formular', html_url: 'https://github.com/docdyhr/magic_formular', description: 'AI-augmented Magic Formula screener for European equities.', language: 'Jupyter Notebook', stargazers_count: 0, forks_count: 0, pushed_at: '2026-12-27' },
+      { name: 'drop2md', html_url: 'https://github.com/docdyhr/drop2md', description: 'macOS document-to-markdown converter with folder watching.', language: 'Python', stargazers_count: 1, forks_count: 0, pushed_at: '2026-12-25' },
+      { name: 'macwhisper-mcp-server', html_url: 'https://github.com/docdyhr/macwhisper-mcp-server', description: 'Local MCP server that lets Claude Desktop transcribe audio via MacWhisper.', language: 'Python', stargazers_count: 3, forks_count: 1, pushed_at: '2026-12-24' },
+      { name: 'mac-diagnostics', html_url: 'https://github.com/docdyhr/mac-diagnostics', description: 'macOS diagnostic scripts packaged as an MCP server.', language: 'Python', stargazers_count: 0, forks_count: 0, pushed_at: '2026-12-24' },
+      { name: 'versiontracker', html_url: 'https://github.com/docdyhr/versiontracker', description: 'Track and update third-party software on macOS.', language: 'Python', stargazers_count: 1, forks_count: 0, pushed_at: '2026-12-23' },
+      { name: 'humble-trader-ibkr', html_url: 'https://github.com/docdyhr/humble-trader-ibkr', description: 'Autonomous paper-trading bot — Claude Code driving Interactive Brokers.', language: 'Python', stargazers_count: 0, forks_count: 0, pushed_at: '2026-12-04' }
     ];
 
     const repoIcon = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>';
@@ -489,32 +632,76 @@
       return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
 
-    function renderRepos(repos) {
-      const grid = document.getElementById('projects-grid');
-      grid.innerHTML = repos.map(r => `
-        <a class="repo-card" href="${escapeHtml(r.html_url)}">
-          <span class="repo-name">${repoIcon}${escapeHtml(r.name)}</span>
-          <span class="repo-desc">${escapeHtml(r.description || 'No description provided.')}</span>
-          <span class="repo-meta">
-            ${r.language ? `<span><span class="dot" style="background:${LANG_COLORS[r.language] || 'var(--text-muted)'}"></span>${escapeHtml(r.language)}</span>` : ''}
-            <span class="stat">${starIcon}${r.stargazers_count}</span>
-            <span class="stat">${forkIcon}${r.forks_count}</span>
-          </span>
-        </a>`).join('');
+    function relTime(iso) {
+      if (!iso) return '';
+      const then = new Date(iso), now = new Date();
+      const days = Math.round((now - then) / 86400000);
+      if (isNaN(days)) return '';
+      if (days <= 0) return 'today';
+      if (days === 1) return 'yesterday';
+      if (days < 30) return days + 'd ago';
+      const months = Math.round(days / 30);
+      if (months < 12) return months + 'mo ago';
+      return Math.round(months / 12) + 'y ago';
     }
 
-    renderRepos(FALLBACK_REPOS);
+    function isRecent(iso, within = 45) {
+      if (!iso) return false;
+      return (Date.now() - new Date(iso).getTime()) / 86400000 <= within;
+    }
 
-    fetch('https://api.github.com/users/docdyhr/repos?per_page=100')
+    function cardHtml(r, opts = {}) {
+      const lang = r.language;
+      const topics = (r.topics || []).slice(0, 3);
+      const updated = r.pushed_at ? relTime(r.pushed_at) : '';
+      return `
+        <a class="repo-card" href="${escapeHtml(r.html_url)}">
+          <div class="repo-top">
+            <span class="repo-name">${repoIcon}<span class="txt">${escapeHtml(r.name)}</span></span>
+            ${opts.newBadge && isRecent(r.pushed_at) ? '<span class="badge-new">New</span>' : ''}
+          </div>
+          <span class="repo-desc">${escapeHtml(r.description || 'No description provided.')}</span>
+          ${topics.length ? `<div class="repo-topics">${topics.map(t => `<span class="topic">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+          <span class="repo-meta">
+            ${lang ? `<span><span class="dot" style="background:${LANG_COLORS[lang] || 'var(--text-muted)'}"></span>${escapeHtml(lang)}</span>` : ''}
+            <span class="stat">${starIcon}${r.stargazers_count ?? 0}</span>
+            <span class="stat">${forkIcon}${r.forks_count ?? 0}</span>
+            ${updated ? `<span class="updated">Updated ${escapeHtml(updated)}</span>` : ''}
+          </span>
+        </a>`;
+    }
+
+    function render(id, repos, opts) {
+      document.getElementById(id).innerHTML = repos.map(r => cardHtml(r, opts)).join('');
+    }
+
+    // Immediate paint with curated + fallback data
+    render('featured-grid', FEATURED);
+    render('projects-grid', FALLBACK_RECENT, { newBadge: true });
+
+    // ---------- Live GitHub refresh ----------
+    fetch('https://api.github.com/users/docdyhr/repos?per_page=100&sort=pushed')
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(repos => {
-        const top = repos
-          .filter(r => !r.fork && !r.archived && r.name !== 'docdyhr.github.io' && r.name !== '.github' && r.name !== 'docdyhr')
-          .sort((a, b) => b.stargazers_count - a.stargazers_count || new Date(b.pushed_at) - new Date(a.pushed_at))
+        const clean = repos.filter(r => !r.fork && !r.archived && !EXCLUDE.has(r.name));
+        const byName = Object.fromEntries(clean.map(r => [r.name, r]));
+
+        // Featured: keep curated order + descriptions, but refresh live stars/forks/lang
+        const featuredLive = FEATURED.map(f => {
+          const live = byName[f.name];
+          return live ? { ...f, stargazers_count: live.stargazers_count, forks_count: live.forks_count,
+                          language: live.language || f.language, pushed_at: live.pushed_at } : f;
+        });
+        render('featured-grid', featuredLive);
+
+        // Recent work: newest first, excluding the featured ones, top 6
+        const recent = clean
+          .filter(r => !FEATURED_NAMES.has(r.name))
+          .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
           .slice(0, 6);
-        if (top.length) renderRepos(top);
+        if (recent.length) render('projects-grid', recent, { newBadge: true });
       })
-      .catch(() => { /* keep fallback */ });
+      .catch(() => { /* keep curated + fallback */ });
 
     // ---------- Section reveal on scroll ----------
     const observer = new IntersectionObserver(entries => {
